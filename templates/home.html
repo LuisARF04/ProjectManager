@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="container-fluid d-flex flex-column gap-5">
+    <div>
+        <h1 class="mb-4">Lista de Proyectos</h1>
+
+        <!-- Lista de proyectos -->
+        {% if projects %}
+        <ul class="list-group mb-4">
+            {% for project in projects %}
+            <li class="list-group-item">
+                <strong>{{ project.name }}</strong><br>
+                {{ project.description }}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="alert alert-info">No hay proyectos aún.</div>
+        {% endif %}
+
+        <!-- Botón para agregar nuevo proyecto -->
+        <a href="{% url 'create_project' %}" class="btn btn-primary">
+            Agregar nuevo proyecto
+        </a>
+    </div>
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-dark">Cerrar sesión</button>
+    </form>
+
+
+</div>
+
+{% endblock %}
