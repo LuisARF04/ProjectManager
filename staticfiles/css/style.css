@@ -1,9 +1,33 @@
+*{
+    --blue: 0d6efd,
+}
+
 body {
-    background-color: #0d6efd !important;
+    background-color: var(--blue) !important;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: white;
     padding: 40px;
 }
+
+/* Cambiar color de fondo */
+.header {
+    background-color: var(--blue) !important;
+    /* azul */
+}
+
+/* Cambiar el texto de la marca */
+.header .navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff !important;
+}
+
+/* Cambiar el padding y altura */
+.header {
+    padding: 15px;
+    min-height: 70px;
+}
+
 
 .form {
     background-color: white;
